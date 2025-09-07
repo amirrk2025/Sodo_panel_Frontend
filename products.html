@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8"/>
+    <title>Stitch Design</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="bg-gray-50" style='font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col bg-gray-50 group/design-root overflow-x-hidden">
+    <div class="flex h-full grow flex-col">
+        <div class="flex flex-1 flex-col md:flex-row">
+            <div id="sidebar" class="hidden md:flex absolute md:relative top-0 right-0 z-20 h-full w-64 flex-col justify-between bg-white p-4 shadow-sm transition-transform duration-300 md:translate-x-0 -translate-x-full md:w-64">
+                <div class="flex flex-col gap-8">
+                    <h1 class="text-lg font-bold text-[#141414] px-3">سودو</h1>
+                    <div class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900" href="index.html">
+                            <span class="material-symbols-outlined">dashboard</span>
+                            <p class="text-sm font-medium">داشبورد</p>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-lg bg-gray-100 px-3 py-2 text-gray-900" href="products.html">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                            <p class="text-sm font-medium">محصولات</p>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900" href="order.html">
+                            <span class="material-symbols-outlined">receipt_long</span>
+                            <p class="text-sm font-medium">سفارشات</p>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900" href="listofcustomers.html">
+                            <span class="material-symbols-outlined">group</span>
+                            <p class="text-sm font-medium">مشتریان</p>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900" href="support.html">
+                            <span class="material-symbols-outlined">group</span>
+                            <p class="text-sm font-medium">پشتیبانی</p>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-1 flex-col">
+                <div class="md:hidden flex items-center justify-end border-b border-gray-200 p-4 bg-white">
+                    <button id="toggle-sidebar" class="text-[#141414]">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+                <div class="flex justify-between items-center gap-4 p-6 border-b border-gray-200 bg-white">
+                    <h1 class="text-2xl font-bold text-[#141414]">محصولات</h1>
+                    <button id="add-product-btn" class="flex items-center justify-center gap-2 rounded-md bg-[#141414] px-4 py-2 text-white text-sm font-medium">
+                        <span class="material-symbols-outlined">add</span>
+                        <span>افزودن محصول</span>
+                    </button>
+                </div>
+                <div class="flex-1 p-6">
+                    <div class="flex border-b border-gray-200">
+                        <a class="border-b-2 border-b-[#141414] pb-3 px-4 text-center text-sm font-semibold text-[#141414]" href="#"> تامین توسط سودو </a>
+                        <a class="border-b-2 border-transparent pb-3 px-4 text-center text-sm font-medium text-gray-500 hover:text-gray-700" href="#"> تامین توسط مشتری </a>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm mt-6">
+                        <div class="p-4 border-b border-gray-200">
+                            <div class="relative w-full max-w-sm">
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+                                    <span class="material-symbols-outlined text-gray-400">search</span>
+                                </div>
+                                <input id="search-input" class="form-input w-full rounded-md border-gray-200 bg-gray-50 py-2 pr-10 text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500" placeholder="جستجو در محصولات" type="text"/>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table id="products-table" class="w-full text-sm">
+                                <thead class="text-right text-gray-500">
+                                <tr>
+                                    <th class="p-4 font-medium w-16">تصویر</th>
+                                    <th class="p-4 font-medium min-w-[200px]">نام محصول</th>
+                                    <th class="p-4 font-medium">قیمت</th>
+                                    <th class="p-4 font-medium">موجودی</th>
+                                    <th class="p-4 font-medium">وضعیت</th>
+                                    <th class="p-4 font-medium"></th>
+                                </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                <tr data-id="1">
+                                    <td class="p-4">
+                                        <img alt="Product Image" class="h-10 w-10 rounded-md object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPSZ-1BpuAVy4IjYBrfQT8_5bph59hocD9xZKNYaROnTpJudfkIdkPBMrreDBVVugm6QpiKVAPUUz3_9P6F4FErLVCgMm2JyioZc2Okc_payfuQC68MlM_Uf-EFUNTYSO-JkUKdKgu25qcekZl4oIk2oTMAxpLI93jLuxl3T_T87b0gMxHe864ghEBNnSj3XjYXMBtLimY4-YdBmuJMKrj1DA5JdCqtC3pjwHsww2PAzbJbZgAVJ89HXcZctqPCbmZmac7Sy-nSfq5"/>
+                                    </td>
+                                    <td class="p-4 font-medium text-gray-900">محصول ۱</td>
+                                    <td class="p-4 text-gray-500">۱۵۰٬۰۰۰ تومان</td>
+                                    <td class="p-4 text-gray-500">۱۰۰</td>
+                                    <td class="p-4">
+                                        <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">فعال</span>
+                                    </td>
+                                    <td class="p-4 text-right relative">
+                                        <button class="more-btn text-gray-400 hover:text-gray-600">
+                                            <span class="material-symbols-outlined">more_vert</span>
+                                        </button>
+                                        <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                            <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                            <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="2">
+                                    <td class="p-4">
+                                        <img alt="Product Image" class="h-10 w-10 rounded-md object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXNvurI9C9BtwaMBmP1BDgBDymKR3OXizZeMzpyxBqLH9HyFQpidNFbQL858C7Gdl_DgcAvI3Pt83tT5fOyzWiYW9Y-CflUdq3BVy3m5HeSwdZSnjd3EiR8WJ3jyUO6uKj2b66H8sGKPeAsgUGZ0WlnjZW9Q-57Ih504DnlHnV2xj7qZZlPUN8UDjAuJVAtKqJqUVMglarz539oikrP_RCw661sKOygdgEumaEBAzobyLQEYuVauNlF3Xz9K6V0YCsQ0GSe-07wzsG"/>
+                                    </td>
+                                    <td class="p-4 font-medium text-gray-900">محصول ۲</td>
+                                    <td class="p-4 text-gray-500">۲۰۰٬۰۰۰ تومان</td>
+                                    <td class="p-4 text-gray-500">۵۰</td>
+                                    <td class="p-4">
+                                        <span class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800">غیرفعال</span>
+                                    </td>
+                                    <td class="p-4 text-right relative">
+                                        <button class="more-btn text-gray-400 hover:text-gray-600">
+                                            <span class="material-symbols-outlined">more_vert</span>
+                                        </button>
+                                        <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                            <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                            <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="3">
+                                    <td class="p-4">
+                                        <img alt="Product Image" class="h-10 w-10 rounded-md object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs8IkL92muXCEBdCsxBXI0CBWLR1gdLlOCRUd8SH6T9E4J0TNHMXCe2gMo7dE0ShAQAz_8tIXCCNl5B0PIy4SyCJdEVskDWYIdPRD4G_qNAd9WI980vajmIqrHBQr9xMX-Jd5BmsmgoVRE88rBCTssT8IZxCeTUOATPV-o94_4lx7YaCyWhzbFHWfgJTG8S4GfsITK3tP_hWbWLbagNhXixIItV29wf-tDKEQfJptGWLRTaq4M78HW5kTAaf-oEUb71uUlKGGUwj9c"/>
+                                    </td>
+                                    <td class="p-4 font-medium text-gray-900">محصول ۳</td>
+                                    <td class="p-4 text-gray-500">۱۰۰٬۰۰۰ تومان</td>
+                                    <td class="p-4 text-gray-500">۲۰۰</td>
+                                    <td class="p-4">
+                                        <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">فعال</span>
+                                    </td>
+                                    <td class="p-4 text-right relative">
+                                        <button class="more-btn text-gray-400 hover:text-gray-600">
+                                            <span class="material-symbols-outlined">more_vert</span>
+                                        </button>
+                                        <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                            <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                            <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="4">
+                                    <td class="p-4">
+                                        <img alt="Product Image" class="h-10 w-10 rounded-md object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpsoKOU3WfniwsNsV2E4Sk3Z2lj_lUu591r_Sfa1EEHzR8Lz9neRV1dQSd2zJZj431dC_3vJXB0fdK3HHTSeJgf6BAnADzdDiJ9rjBh3H6wp5raXbteZg0VsfnJ9wG0VYd2GCZpwWYnSqJmJX7tvCrNX4e-8L0ejUeSooBSVzwjmLaXi4uW5eiiwxJw-gNScGYYLufgKy9XiCRvMBfEO6Afyy-y8teGSspOxDHAbBr2esjW5FUu4Ur3e6iuqsAgFo3CYn4Qo0nSUCG"/>
+                                    </td>
+                                    <td class="p-4 font-medium text-gray-900">محصول ۴</td>
+                                    <td class="p-4 text-gray-500">۲۵۰٬۰۰۰ تومان</td>
+                                    <td class="p-4 text-gray-500">۷۵</td>
+                                    <td class="p-4">
+                                        <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">فعال</span>
+                                    </td>
+                                    <td class="p-4 text-right relative">
+                                        <button class="more-btn text-gray-400 hover:text-gray-600">
+                                            <span class="material-symbols-outlined">more_vert</span>
+                                        </button>
+                                        <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                            <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                            <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="5">
+                                    <td class="p-4">
+                                        <img alt="Product Image" class="h-10 w-10 rounded-md object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQjKpTxRXBc-cmtqKThVLTYj_zf-Ji9ap1u7B0g_oVa4GEyj6oEOdrR17tj_AHrN47Q9t2XZB9nHOJCARha2Mtnu0ZzeQyO4YfhqbCcix4c6TqmHoaCobQZoqeOpyCicenoa-nrfBYtO5xAr5NL4zcHgD8noiUsKNpsV9FQH787Fq_Pm0HzTt8Ihucs3pbWto7eEYduWR3NLn83v4cVonCyIQY7Sk_T-wvhlFKKu_fDysyi4wxqy2Q3VJfz4nRVAU4TURe0PuX42tr"/>
+                                    </td>
+                                    <td class="p-4 font-medium text-gray-900">محصول ۵</td>
+                                    <td class="p-4 text-gray-500">۱۸۰٬۰۰۰ تومان</td>
+                                    <td class="p-4 text-gray-500">۱۲۰</td>
+                                    <td class="p-4">
+                                        <span class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800">غیرفعال</span>
+                                    </td>
+                                    <td class="p-4 text-right relative">
+                                        <button class="more-btn text-gray-400 hover:text-gray-600">
+                                            <span class="material-symbols-outlined">more_vert</span>
+                                        </button>
+                                        <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                            <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                            <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Add/Edit Product -->
+<div id="product-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+        <h2 id="modal-title" class="text-xl font-bold mb-4">افزودن محصول</h2>
+        <form id="product-form">
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">نام محصول</label>
+                <input id="product-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" type="text" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">قیمت (تومان)</label>
+                <input id="product-price" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" type="number" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">موجودی</label>
+                <input id="product-stock" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" type="number" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">وضعیت</label>
+                <select id="product-status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                    <option value="فعال">فعال</option>
+                    <option value="غیرفعال">غیرفعال</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">تصویر</label>
+                <input id="product-image" class="mt-1 block w-full" type="file" accept="image/*" required>
+                <img id="image-preview" class="mt-2 h-20 w-20 object-cover hidden" src="" alt="پیش‌نمایش تصویر">
+            </div>
+            <div class="flex justify-end gap-4">
+                <button type="button" id="cancel-modal" class="px-4 py-2 bg-gray-200 rounded-md">لغو</button>
+                <button type="submit" class="px-4 py-2 bg-[#141414] text-white rounded-md">ذخیره</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Sidebar toggle
+    const toggleSidebar = document.getElementById('toggle-sidebar');
+    const sidebar = document.getElementById('sidebar');
+    toggleSidebar.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('-translate-x-full');
+    });
+
+    // Close sidebar on outside click
+    document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !toggleSidebar.contains(e.target) && window.innerWidth < 768) {
+            sidebar.classList.add('hidden');
+            sidebar.classList.add('-translate-x-full');
+        }
+    });
+
+    // Dropdown for more options
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('more-btn') || e.target.closest('.more-btn')) {
+            e.stopPropagation();
+            const btn = e.target.closest('.more-btn');
+            const dropdown = btn.nextElementSibling;
+            dropdown.classList.toggle('hidden');
+        } else {
+            document.querySelectorAll('.dropdown').forEach(d => d.classList.add('hidden'));
+        }
+    });
+
+    // Modal handling
+    const modal = document.getElementById('product-modal');
+    const form = document.getElementById('product-form');
+    const title = document.getElementById('modal-title');
+    const addBtn = document.getElementById('add-product-btn');
+    const cancelBtn = document.getElementById('cancel-modal');
+    const imageInput = document.getElementById('product-image');
+    const imagePreview = document.getElementById('image-preview');
+    let editingRow = null;
+    let currentImageData = null;
+
+    addBtn.addEventListener('click', () => {
+        title.textContent = 'افزودن محصول';
+        form.reset();
+        imagePreview.classList.add('hidden');
+        editingRow = null;
+        currentImageData = null;
+        imageInput.required = true;
+        modal.classList.remove('hidden');
+    });
+
+    cancelBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+    });
+
+    // Image preview and FileReader
+    imageInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                imagePreview.src = event.target.result;
+                imagePreview.classList.remove('hidden');
+                currentImageData = event.target.result; // Save data URL
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Edit button
+    document.body.addEventListener('click', (e) => {
+        if (e.target.classList.contains('edit-btn')) {
+            const row = e.target.closest('tr');
+            editingRow = row;
+            title.textContent = 'ویرایش محصول';
+            document.getElementById('product-name').value = row.querySelector('td:nth-child(2)').textContent;
+            document.getElementById('product-price').value = parseInt(row.querySelector('td:nth-child(3)').textContent.replace(/[^0-9]/g, ''));
+            document.getElementById('product-stock').value = row.querySelector('td:nth-child(4)').textContent;
+            document.getElementById('product-status').value = row.querySelector('td:nth-child(5) span').textContent;
+            imagePreview.src = row.querySelector('img').src;
+            imagePreview.classList.remove('hidden');
+            currentImageData = row.querySelector('img').src; // Keep existing if no new file
+            imageInput.required = false; // Optional for edit
+            modal.classList.remove('hidden');
+        } else if (e.target.classList.contains('delete-btn')) {
+            if (confirm('آیا مطمئن هستید که می‌خواهید این محصول را حذف کنید؟')) {
+                e.target.closest('tr').remove();
+            }
+        }
+    });
+
+    // Form submit
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('product-name').value;
+        const price = document.getElementById('product-price').value;
+        const stock = document.getElementById('product-stock').value;
+        const status = document.getElementById('product-status').value;
+        const imageData = currentImageData || ''; // Use data URL
+
+        if (!imageData && !editingRow) {
+            alert('لطفاً یک تصویر انتخاب کنید.');
+            return;
+        }
+
+        const statusClass = status === 'فعال' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+
+        if (editingRow) {
+            // Edit existing
+            editingRow.querySelector('td:nth-child(2)').textContent = name;
+            editingRow.querySelector('td:nth-child(3)').textContent = `${price.toLocaleString()} تومان`;
+            editingRow.querySelector('td:nth-child(4)').textContent = stock;
+            editingRow.querySelector('td:nth-child(5) span').textContent = status;
+            editingRow.querySelector('td:nth-child(5) span').className = `inline-flex items-center rounded-full ${statusClass} px-2.5 py-0.5 text-xs font-medium`;
+            editingRow.querySelector('img').src = imageData;
+        } else {
+            // Add new
+            const tableBody = document.querySelector('#products-table tbody');
+            const newId = tableBody.rows.length + 1;
+            const newRow = document.createElement('tr');
+            newRow.dataset.id = newId;
+            newRow.innerHTML = `
+                <td class="p-4">
+                    <img alt="Product Image" class="h-10 w-10 rounded-md object-cover" src="${imageData}"/>
+                </td>
+                <td class="p-4 font-medium text-gray-900">${name}</td>
+                <td class="p-4 text-gray-500">${price.toLocaleString()} تومان</td>
+                <td class="p-4 text-gray-500">${stock}</td>
+                <td class="p-4">
+                    <span class="inline-flex items-center rounded-full ${statusClass} px-2.5 py-0.5 text-xs font-medium">${status}</span>
+                </td>
+                <td class="p-4 text-right relative">
+                    <button class="more-btn text-gray-400 hover:text-gray-600">
+                        <span class="material-symbols-outlined">more_vert</span>
+                    </button>
+                    <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                        <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                        <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                    </div>
+                </td>
+            `;
+            tableBody.appendChild(newRow);
+        }
+        modal.classList.add('hidden');
+    });
+
+    // Search functionality
+    document.getElementById('search-input').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const rows = document.querySelectorAll('#products-table tbody tr');
+        rows.forEach(row => {
+            const name = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+            row.style.display = name.includes(query) ? '' : 'none';
+        });
+    });
+</script>
+</body>
+</html>

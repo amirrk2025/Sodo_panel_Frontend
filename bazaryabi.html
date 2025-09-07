@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8"/>
+  <title>Stitch Design</title>
+  <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    /* Custom styles if needed */
+
+  </style>
+</head>
+<body class="bg-slate-50" dir="rtl">
+<div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root" style='font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;'>
+  <div class="flex flex-1 flex-col md:flex-row">
+    <aside id="sidebar" class="hidden md:flex absolute md:relative top-0 right-0 z-20 h-full w-64 flex-col gap-6 border-l border-slate-200 bg-white p-6 transition-transform duration-300 md:translate-x-0 -translate-x-full md:w-64">
+      <div class="flex items-center justify-between">
+        <h1 class="text-xl font-bold text-slate-900">Sudo</h1>
+        <button id="close-sidebar" class="md:hidden text-slate-900">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <button id="collapse-sidebar" class="hidden md:block text-slate-900">
+          <span class="material-symbols-outlined">chevron_right</span> <!-- RTL, collapse to right -->
+        </button>
+      </div>
+      <nav class="flex flex-col gap-2">
+        <a class="flex items-center gap-3 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100" href="index.html">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="menu-text text-sm font-medium">داشبورد</span>
+        </a>
+        <a class="flex items-center gap-3 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100" href="products.html">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <span class="menu-text text-sm font-medium">محصولات</span>
+        </a>
+        <a class="flex items-center gap-3 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100" href="order.html">
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span class="menu-text text-sm font-medium">سفارشات</span>
+        </a>
+        <a class="flex items-center gap-3 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100" href="listofcustomers.html">
+          <span class="material-symbols-outlined">group</span>
+          <span class="menu-text text-sm font-medium">مشتریان</span>
+        </a>
+        <a class="flex items-center gap-3 rounded-md bg-slate-900 px-3 py-2 text-white" href="#">
+          <span class="material-symbols-outlined">campaign</span>
+          <span class="menu-text text-sm font-medium">بازاریابی</span>
+        </a>
+        <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900" href="support.html">
+          <span class="material-symbols-outlined">group</span>
+          <p class="text-sm font-medium">پشتیبانی</p>
+        </a>
+      </nav>
+    </aside>
+    <main class="flex-1 overflow-y-auto">
+      <div class="md:hidden flex items-center justify-end border-b border-slate-200 p-4">
+        <button id="toggle-sidebar" class="text-slate-900">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+      <div class="p-8">
+        <h1 class="mb-8 text-4xl font-bold text-slate-900">بازاریابی</h1>
+        <div class="mb-8 border-b border-slate-200">
+          <nav class="-mb-px flex gap-8">
+            <a class="border-b-2 border-slate-900 py-4 px-1 text-sm font-semibold text-slate-900" href="#"> کمپین ها </a>
+            <a class="border-b-2 border-transparent py-4 px-1 text-sm font-semibold text-slate-500 hover:text-slate-700" href="#"> سئو </a>
+          </nav>
+        </div>
+        <div class="space-y-12">
+          <section>
+            <h2 class="mb-6 text-2xl font-bold text-slate-900">کمپین های تخفیف</h2>
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div class="h-40 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2a6n08_Bsk5ZUWLT3XHAYWme8biQa_ZLM2y7orZEKYLd6gY4RripsiO2EGrHGl8IJ4vDDkylrB9dKRiT9GdHpcy6XKL3ot66JQALg8EVQ9jdtTSX27GIpzub2XcljjMJ4S6E9BYqj0AJsBbwb3kl9ac7wl2A3YZqgtRRTAchObj6sQZ7n_0IOLC96S7H_wbkiNKzYTw75iaZ8FN3ChR9Cj8A--5LHK_dWI1RgzfTXCgEXWydvS52N8QsyTAXIjHGlUg6pBJ54Y9AU");'></div>
+                <div class="p-6">
+                  <h3 class="mb-2 text-lg font-bold text-slate-900">کد تخفیف</h3>
+                  <p class="mb-4 text-sm text-slate-600">ایجاد کدهای تخفیف برای محصولات یا دسته بندی های خاص</p>
+                  <button class="w-full rounded-md bg-slate-900 py-2 text-sm font-semibold text-white hover:bg-slate-800">ایجاد</button>
+                </div>
+              </div>
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div class="h-40 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCM32AnJJR-qWd0J24IY7sDHQC7XyOUR65GZarUcKDS00rbksSyvCprChB-1-l8V6REONQ9iBOR2NfSU8mnelSgbalIPfwoKgpjCLjC9Yz9tWf8ZyIvqHkRPT6XgYOJiKT6Ri6hNEy3SbLwjsJUEW15f7Sie_YAAFhrnPFcAeUXgc-BdLwsHU-NpHKl3zoil0g6BCjnGQHruZ3quMO3lwaT6WorBCkvZCJ-MMcpbPKNEg-SIM-dZvSQBBXWnqWdLMabfgfZaF68kEs6");'></div>
+                <div class="p-6">
+                  <h3 class="mb-2 text-lg font-bold text-slate-900">فروش ویژه</h3>
+                  <p class="mb-4 text-sm text-slate-600">ایجاد فروش ویژه برای محصولات یا دسته بندی های خاص</p>
+                  <button class="w-full rounded-md bg-slate-900 py-2 text-sm font-semibold text-white hover:bg-slate-800">ایجاد</button>
+                </div>
+              </div>
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div class="h-40 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDfNn-pO2CyGuLDy4tSBtgxMRfKDfXepffZpkYUR0s3hCm_Bj0ycOhWrbhNxzoHgT9UOkA6tbnOwttYFbokw6YegmsN-4PSDrnMmYMuoR_gDMe8dBoDVehjnyo9AISbVTrlsHuxVKBIsisctdbmOrVGIm_LNTjvQbfcTu4-VzO1iETJhL6tCZLWArCkockV1VXcctT4XcCI-vPmRcFsZOzgIDRt8DBsVgAf6r6QDRGEvWNkXKvG6uhLHRRFPsqFSMWSLAFz73Oq45bX");'></div>
+                <div class="p-6">
+                  <h3 class="mb-2 text-lg font-bold text-slate-900">کمپین محصول پرفروش</h3>
+                  <p class="mb-4 text-sm text-slate-600">ایجاد کمپین برای محصولات پرفروش</p>
+                  <button class="w-full rounded-md bg-slate-900 py-2 text-sm font-semibold text-white hover:bg-slate-800">ایجاد</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="mb-8 border-b border-slate-200">
+            <nav class="-mb-px flex gap-8">
+              <a class="border-b-2 border-transparent py-4 px-1 text-sm font-semibold text-slate-500 hover:text-slate-700" href="#"> کمپین ها </a>
+              <a class="border-b-2 border-slate-900 py-4 px-1 text-sm font-semibold text-slate-900" href="#"> سئو </a>
+            </nav>
+          </div>
+          <section>
+            <h2 class="mb-6 text-2xl font-bold text-slate-900">سئو</h2>
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div class="h-40 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsznSH-lqYQ9pVRgMwpW3rB1RBG7IPGlt3dy7skHinjufg0WLMk2tC3v_lgQcfq1YO_YNv_Vagsy7pZEEQnG8CwCQzy5tg3iBukNJFL1aEBl1A8RAwbqY0bSJWCg5k688Zs2IFnHyk2D72mUnZEHmOzM9pdtXnC-FomYhGl1sDW6p9Ss7UjuXw4kLDioH4p-j1wyrp7EyYRSAwxr0ZOEF6wQs308RejP0EputIknPuGU0oU1jPBbZpriaFmsnLkK1is8KU-hhc6zOD");'></div>
+                <div class="p-6">
+                  <h3 class="mb-2 text-lg font-bold text-slate-900">سئو تکنیکال</h3>
+                  <p class="mb-4 text-sm text-slate-600">بهینه سازی کد هوش مصنوعی برای سئو تکنیکال</p>
+                  <button class="w-full rounded-md bg-slate-900 py-2 text-sm font-semibold text-white hover:bg-slate-800">بهینه سازی</button>
+                </div>
+              </div>
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div class="h-40 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAuVnlgs2HsS0JMAQ-TOQ_jUlCE6oGC5Ptp5DmkAzWfW4-DIcjnMkGT5-qQ-J7dNREv2CW22y_qf3hsrKviGn44c8FytbujkfdlYXcD_GXboD6A-L3fbc6tELUkjL8HUJ39IbJWQ3P60G2ZVC9Gtzdk3zKrtrfsCnsf_atQSOTkSg6gj86u5aAzwdRoMukuGPNOZO9ipVlx2N-geYt5sZKfylp58_8MVqUWYd_bggUPqWc7K3KohCFw3koDeMP0ztKsuwLX74NH-ITf");'></div>
+                <div class="p-6">
+                  <h3 class="mb-2 text-lg font-bold text-slate-900">تحقیق کلمات کلیدی</h3>
+                  <p class="mb-4 text-sm text-slate-600">تحقیق کلمات کلیدی با استفاده از ابزارهایی مانند KeywordFinder</p>
+                  <button class="w-full rounded-md bg-slate-900 py-2 text-sm font-semibold text-white hover:bg-slate-800">تحقیق</button>
+                </div>
+              </div>
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div class="h-40 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBYXbofhF3IMOox83pDnd4RXOZ9Nx3a_oaA3gxbt1o0tX_CnlKZgeffNgvwkxxYLa1hCDMo0IvhmyRZ_uWU3NYh-vdzj4mm8yzqWGxhToHXbjyQBRSWk7PmfLtJLNGqf0R8Bg3RulC6WHjR9L_JLdqhhLWZimpxmrrgkoV3Kkig7LADt-glVoIvj-i7UsyjogQqZhDc0ItwqOlkY4YBtlw2RSi90aGxsWmrINSAiHDIsNyLCRfdyaowbzBazO4rYFTecEIsBYTE9dnB");'></div>
+                <div class="p-6">
+                  <h3 class="mb-2 text-lg font-bold text-slate-900">تقویم محتوایی</h3>
+                  <p class="mb-4 text-sm text-slate-600">تولید تقویم محتوایی بر اساس تحقیق کلمات کلیدی</p>
+                  <button class="w-full rounded-md bg-slate-900 py-2 text-sm font-semibold text-white hover:bg-slate-800">تولید</button>
+                </div>
+              </div>
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div class="h-40 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAR1_-LEQycOTfiyLgwzaSyuqnLIsmBo_6f3bVTarmCIwItnHPVa56lNCV034Ekdh1Y-bOI6L_e3oLIhomsdYeojm62IaEZ1jIobDucVwBVxfdhSuOttny1DYqYWymo4Rw7uxDCit1151zohPp3C3i7U2TPWf10-XsnuAG42iVHMA__06JTt9xb4wthsRDRJA5PMN22A355AKxFlCpUINeWO09FIjL0PdYbpEoLqOgME6rwEyYzMOlZCh5bQU8pqmjtGzFYwxnDcAHE");'></div>
+                <div class="p-6">
+                  <h3 class="mb-2 text-lg font-bold text-slate-900">تولید محتوا</h3>
+                  <p class="mb-4 text-sm text-slate-600">نوشتن و انتشار محتوا با استفاده از ابزار تولید محتوا (KeywordCheetah)</p>
+                  <button class="w-full rounded-md bg-slate-900 py-2 text-sm font-semibold text-white hover:bg-slate-800">تولید</button>
+                </div>
+              </div>
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div class="h-40 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIHQJmYxUwYTRb4hpSFfK9zD8a7-i0WEn6gERabDfG7ePnU9OcvePmkZLBDZnnkV7e5DcfRUK1draAb9bxy6zRqfotEXOTjXQIhopCHivdtnazPuRrKyy4sP0ipuEDKhFB7O4bODO9zcfOJvJpnCqGbEwA2_sbL5B8gDofuWEXz3E6vmGmb-iZ2ZeVHQSF_IVeeV_4zFgIXlVgJUj2lBojdcn6EMIW1dgYdoqYLXQwfWrHNutaisAt4JLZlk2zg7KLCvbkQa03aqvo");'></div>
+                <div class="p-6">
+                  <h3 class="mb-2 text-lg font-bold text-slate-900">سئو آف پیج</h3>
+                  <p class="mb-4 text-sm text-slate-600">انجام سئو آف پیج با ربات های بک لینک ساز</p>
+                  <button class="w-full rounded-md bg-slate-900 py-2 text-sm font-semibold text-white hover:bg-slate-800">انجام</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const toggleSidebarBtn = document.getElementById('toggle-sidebar');
+  const closeSidebarBtn = document.getElementById('close-sidebar');
+  const collapseSidebarBtn = document.getElementById('collapse-sidebar');
+  const sidebar = document.getElementById('sidebar');
+
+  // Mobile toggle
+  toggleSidebarBtn.addEventListener('click', () => {
+    sidebar.classList.remove('hidden');
+    sidebar.classList.remove('-translate-x-full');
+  });
+
+  closeSidebarBtn.addEventListener('click', () => {
+    sidebar.classList.add('-translate-x-full');
+    setTimeout(() => {
+      sidebar.classList.add('hidden');
+    }, 300); // Match transition duration
+  });
+
+  // Desktop collapse
+  collapseSidebarBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('collapsed');
+    if (sidebar.classList.contains('collapsed')) {
+      sidebar.style.width = '5rem';
+      document.querySelectorAll('.menu-text').forEach(text => text.classList.add('hidden'));
+      collapseSidebarBtn.querySelector('span').textContent = 'chevron_left';
+    } else {
+      sidebar.style.width = '16rem'; // 64
+      document.querySelectorAll('.menu-text').forEach(text => text.classList.remove('hidden'));
+      collapseSidebarBtn.querySelector('span').textContent = 'chevron_right';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8"/>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <title>Stitch Design</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #1173d4;
+            --secondary-color: #e7edf3;
+            --text-primary: #0d141b;
+            --text-secondary: #4c739a;
+            --background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-[var(--background-color)]" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col bg-[var(--background-color)] group/design-root overflow-x-hidden">
+    <div class="flex flex-col md:flex-row h-full grow">
+        <aside id="sidebar" class="hidden md:flex absolute md:relative top-0 right-0 z-20 h-full w-64 flex-col bg-slate-50 border-l border-slate-200 transition-transform duration-300 md:translate-x-0 -translate-x-full md:w-64">
+            <div class="flex h-full flex-col justify-between p-4">
+                <div class="flex flex-col gap-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-[var(--primary-color)] rounded-full"></div>
+                        <div>
+                            <h1 class="text-[var(--text-primary)] text-base font-bold leading-normal">سودو</h1>
+                            <p class="text-[var(--text-secondary)] text-sm font-normal leading-normal">حساب کاربری</p>
+                        </div>
+                    </div>
+                    <nav class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-[var(--secondary-color)] transition-colors" href="index.html">
+                            <span class="material-symbols-outlined text-[var(--text-primary)]">dashboard</span>
+                            <p class="text-[var(--text-primary)] text-sm font-medium leading-normal">داشبورد</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-md bg-[var(--secondary-color)]" href="listofcustomers.html">
+                            <span class="material-symbols-outlined text-[var(--text-primary)]">group</span>
+                            <p class="text-[var(--text-primary)] text-sm font-medium leading-normal">مشتریان</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-[var(--secondary-color)] transition-colors" href="order.html">
+                            <span class="material-symbols-outlined text-[var(--text-primary)]">inventory_2</span>
+                            <p class="text-[var(--text-primary)] text-sm font-medium leading-normal">سفارشات</p>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900" href="support.html">
+                            <span class="material-symbols-outlined">group</span>
+                            <p class="text-sm font-medium">پشتیبانی</p>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+        <main class="flex-1 p-4 md:p-8 overflow-y-auto">
+            <div class="md:hidden flex items-center justify-end mb-4">
+                <button id="toggle-sidebar" class="text-[var(--text-primary)]">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+            <div class="flex flex-col gap-8">
+                <header>
+                    <h1 class="text-[var(--text-primary)] text-3xl font-bold leading-tight">بررسی اجمالی مالی</h1>
+                    <p class="text-[var(--text-secondary)] mt-1">عملکرد مالی کسب‌وکار خود را با نمودارهای تعاملی و تفکیک‌های دقیق دنبال کنید.</p>
+                </header>
+                <div class="mb-6">
+                    <div class="border-b border-slate-200">
+                        <nav aria-label="Tabs" class="-mb-px flex gap-x-8 overflow-x-auto">
+                            <a class="whitespace-nowrap py-4 px-1 border-b-2 border-transparent font-medium text-sm text-[var(--text-secondary)] hover:border-slate-300 hover:text-slate-700" href="#">روزانه</a>
+                            <a class="whitespace-nowrap py-4 px-1 border-b-2 border-transparent font-medium text-sm text-[var(--text-secondary)] hover:border-slate-300 hover:text-slate-700" href="#">هفتگی</a>
+                            <a aria-current="page" class="whitespace-nowrap py-4 px-1 border-b-2 border-[var(--primary-color)] font-medium text-sm text-[var(--primary-color)]" href="#">ماهانه</a>
+                            <a class="whitespace-nowrap py-4 px-1 border-b-2 border-transparent font-medium text-sm text-[var(--text-secondary)] hover:border-slate-300 hover:text-slate-700" href="#">سالانه</a>
+                        </nav>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-white p-6 rounded-lg border border-[var(--border-color)] shadow-sm">
+                        <h3 class="text-lg font-medium text-[var(--text-primary)]">عملکرد فروش</h3>
+                        <p class="text-3xl font-bold text-[var(--text-primary)] mt-2">12,500 دلار</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <p class="text-sm text-[var(--text-secondary)]">این ماه</p>
+                            <p class="text-sm font-medium text-green-600 flex items-center"><span class="material-symbols-outlined text-base">arrow_upward</span>15%</p>
+                        </div>
+                        <div class="mt-6 h-48">
+                            <svg fill="none" height="100%" preserveAspectRatio="none" viewBox="0 0 472 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H0V109Z" fill="url(#paint0_linear_sales)"></path>
+                                <path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="var(--primary-color)" stroke-linecap="round" stroke-width="2"></path>
+                                <defs>
+                                    <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_sales" x1="236" x2="236" y1="1" y2="149">
+                                        <stop stop-color="var(--primary-color)" stop-opacity="0.2"></stop>
+                                        <stop offset="1" stop-color="var(--primary-color)" stop-opacity="0"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="flex justify-around text-xs text-[var(--text-secondary)] font-medium mt-2">
+                            <p>هفته ۱</p>
+                            <p>هفته ۲</p>
+                            <p>هفته ۳</p>
+                            <p>هفته ۴</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-[var(--border-color)] shadow-sm">
+                        <h3 class="text-lg font-medium text-[var(--text-primary)]">سود و زیان</h3>
+                        <p class="text-3xl font-bold text-[var(--text-primary)] mt-2">3,200 دلار</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <p class="text-sm text-[var(--text-secondary)]">این ماه</p>
+                            <p class="text-sm font-medium text-red-600 flex items-center"><span class="material-symbols-outlined text-base">arrow_downward</span>5%</p>
+                        </div>
+                        <div class="mt-6 h-48 flex items-end gap-x-6 px-4">
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-blue-100 rounded-t-md" style="height: 100%;"></div>
+                                <p class="text-xs text-[var(--text-secondary)] font-medium">درآمد</p>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-red-100 rounded-t-md" style="height: 20%;"></div>
+                                <p class="text-xs text-[var(--text-secondary)] font-medium">هزینه‌ها</p>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-green-100 rounded-t-md" style="height: 75%;"></div>
+                                <p class="text-xs text-[var(--text-secondary)] font-medium">سود خالص</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-[var(--text-primary)] mb-4">تفکیک دقیق</h2>
+                    <div class="bg-white rounded-lg border border-[var(--border-color)] shadow-sm overflow-hidden">
+                        <table class="w-full text-sm text-left text-slate-500">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-50">
+                            <tr>
+                                <th class="px-6 py-3" scope="col">تاریخ</th>
+                                <th class="px-6 py-3" scope="col">شرح</th>
+                                <th class="px-6 py-3" scope="col">نوع</th>
+                                <th class="px-6 py-3 text-left" scope="col">مبلغ</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">2024-07-15</td>
+                                <td class="px-6 py-4">فروش محصول</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">درآمد</span>
+                                </td>
+                                <td class="px-6 py-4 text-left">8,000 دلار</td>
+                            </tr>
+                            <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">2024-07-16</td>
+                                <td class="px-6 py-4">هزینه‌های بازاریابی</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">هزینه</span>
+                                </td>
+                                <td class="px-6 py-4 text-left">1,500 دلار</td>
+                            </tr>
+                            <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">2024-07-17</td>
+                                <td class="px-6 py-4">کارمزد خدمات</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">درآمد</span>
+                                </td>
+                                <td class="px-6 py-4 text-left">4,500 دلار</td>
+                            </tr>
+                            <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">2024-07-18</td>
+                                <td class="px-6 py-4">هزینه‌های عملیاتی</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">هزینه</span>
+                                </td>
+                                <td class="px-6 py-4 text-left">2,800 دلار</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">2024-07-19</td>
+                                <td class="px-6 py-4">سود خالص</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">سود</span>
+                                </td>
+                                <td class="px-6 py-4 text-left">3,200 دلار</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    const toggleSidebar = document.getElementById('toggle-sidebar');
+    const sidebar = document.getElementById('sidebar');
+    toggleSidebar.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('-translate-x-full');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !toggleSidebar.contains(e.target) && window.innerWidth < 768) {
+            sidebar.classList.add('hidden');
+            sidebar.classList.add('-translate-x-full');
+        }
+    });
+</script>
+</body>
+</html>

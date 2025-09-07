@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8"/>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <title>Stitch Design</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #1173d4;
+            --secondary-color: #e7edf3;
+            --text-primary: #0d141b;
+            --text-secondary: #4c739a;
+            --background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-[var(--background-color)]" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col bg-[var(--background-color)] group/design-root overflow-x-hidden">
+    <div class="flex flex-row h-full grow">
+        <aside id="sidebar" class="hidden md:flex absolute md:relative top-0 right-0 z-20 h-full w-64 flex-col bg-slate-50 border-l border-slate-200 transition-transform duration-300 md:translate-x-0 -translate-x-full md:w-64">
+            <div class="flex h-full flex-col justify-between p-4">
+                <div class="flex flex-col gap-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-[var(--primary-color)] rounded-full"></div>
+                        <div>
+                            <h1 class="text-[var(--text-primary)] text-base font-bold leading-normal">سودو</h1>
+                            <p class="text-[var(--text-secondary)] text-sm font-normal leading-normal">حساب کاربری</p>
+                        </div>
+                    </div>
+                    <nav class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-[var(--secondary-color)] transition-colors" href="index.html">
+                            <span class="material-symbols-outlined text-[var(--text-primary)]">dashboard</span>
+                            <p class="text-[var(--text-primary)] text-sm font-medium leading-normal">داشبورد</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-md bg-[var(--secondary-color)]" href="#">
+                            <span class="material-symbols-outlined text-[var(--text-primary)]">group</span>
+                            <p class="text-[var(--text-primary)] text-sm font-medium leading-normal">مشتریان</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-[var(--secondary-color)] transition-colors" href="order.html">
+                            <span class="material-symbols-outlined text-[var(--text-primary)]">inventory_2</span>
+                            <p class="text-[var(--text-primary)] text-sm font-medium leading-normal">سفارشات</p>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900" href="support.html">
+                            <span class="material-symbols-outlined">group</span>
+                            <p class="text-sm font-medium">پشتیبانی</p>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+        <main class="flex-1 p-4 md:p-8 overflow-y-auto">
+            <div class="md:hidden flex items-center justify-end mb-4">
+                <button id="toggle-sidebar" class="text-[var(--text-primary)]">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+            <div class="flex flex-col gap-8">
+                <header>
+                    <h1 class="text-[var(--text-primary)] text-3xl font-bold leading-tight">مدیریت مشتریان</h1>
+                    <p class="text-[var(--text-secondary)] mt-1">لیست مشتریان خود را مشاهده و مدیریت کنید.</p>
+                </header>
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="relative w-full max-w-sm">
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]">search</span>
+                        <input id="search-input" class="form-input w-full rounded-md border-slate-200 bg-slate-50 py-3 pr-10 pl-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)]" placeholder="جستجو در مشتریان" value=""/>
+                    </div>
+                    <button id="add-customer-btn" class="bg-[var(--primary-color)] text-white px-4 py-2.5 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-blue-700 transition-colors">
+                        <span class="material-symbols-outlined">add</span>
+                        افزودن مشتری
+                    </button>
+                </div>
+                <div class="flex border-b border-slate-200 overflow-x-auto">
+                    <nav class="flex gap-8 -mb-px whitespace-nowrap">
+                        <a class="flex items-center justify-center border-b-2 border-b-[var(--primary-color)] text-[var(--primary-color)] pb-3 pt-2 text-sm font-bold px-4" href="#">
+                            همه
+                        </a>
+                        <a class="flex items-center justify-center border-b-2 border-b-transparent text-[var(--text-secondary)] pb-3 pt-2 hover:text-[var(--text-primary)] transition-colors text-sm font-medium px-4" href="#">
+                            فعال
+                        </a>
+                        <a class="flex items-center justify-center border-b-2 border-b-transparent text-[var(--text-secondary)] pb-3 pt-2 hover:text-[var(--text-primary)] transition-colors text-sm font-medium px-4" href="#">
+                            غیرفعال
+                        </a>
+                    </nav>
+                </div>
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table id="customers-table" class="w-full min-w-max">
+                        <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-4 py-3 text-right text-[var(--text-secondary)] text-xs font-medium uppercase tracking-wider">نام</th>
+                            <th class="px-4 py-3 text-right text-[var(--text-secondary)] text-xs font-medium uppercase tracking-wider">شماره تماس</th>
+                            <th class="px-4 py-3 text-right text-[var(--text-secondary)] text-xs font-medium uppercase tracking-wider">ایمیل</th>
+                            <th class="px-4 py-3 text-right text-[var(--text-secondary)] text-xs font-medium uppercase tracking-wider">تعداد سفارش</th>
+                            <th class="px-4 py-3 text-right text-[var(--text-secondary)] text-xs font-medium uppercase tracking-wider">مبلغ خرید</th>
+                            <th class="px-4 py-3 text-right text-[var(--text-secondary)] text-xs font-medium uppercase tracking-wider"></th>
+                        </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-slate-200">
+                        <tr data-id="1">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">رضا محمدی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09123456789</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">reza.mohammadi@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">5</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">1,500,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="2">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">فاطمه حسینی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09198765432</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">fatemeh.hosseini@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">2</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">800,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="3">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">علی اکبری</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09351234567</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">ali.akbari@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">10</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">3,200,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="4">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">سارا رضایی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09112233445</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">sara.rezaei@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">3</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">950,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="5">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">محمد کریمی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09129876543</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">mohammad.karimi@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">7</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">2,100,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="6">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">مریم احمدی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09391122334</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">maryam.ahmadi@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">1</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">350,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="7">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">حسین علوی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09155566778</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">hossein.alavi@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">4</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">1,200,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="8">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">نازنین کاظمی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09178899001</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">nazanin.kazemi@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">6</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">1,800,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="9">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">امیر حسینی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09182233445</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">amir.hosseini@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">8</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">2,500,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-id="10">
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">زهرا محمدی</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">09193344556</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">zahra.mohammadi@email.com</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">2</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">600,000 تومان</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+                                <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+                                <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+                                    <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+                                    <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                    <p class="text-sm text-[var(--text-secondary)]">نمایش 1 تا 10 از 100 نتیجه</p>
+                    <div class="flex items-center gap-2">
+                        <button class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+                            <span class="material-symbols-outlined text-sm">chevron_right</span>
+                        </button>
+                        <button class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50">
+                            <span class="material-symbols-outlined text-sm">chevron_left</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Modal for Add/Edit Customer -->
+<div id="customer-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+        <h2 id="modal-title" class="text-xl font-bold mb-4">افزودن مشتری</h2>
+        <form id="customer-form">
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">نام</label>
+                <input id="customer-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" type="text" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">شماره تماس</label>
+                <input id="customer-phone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" type="tel" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">ایمیل</label>
+                <input id="customer-email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" type="email" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">تعداد سفارش</label>
+                <input id="customer-orders" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" type="number" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700">مبلغ خرید (تومان)</label>
+                <input id="customer-amount" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" type="number" required>
+            </div>
+            <div class="flex justify-end gap-4">
+                <button type="button" id="cancel-modal" class="px-4 py-2 bg-gray-200 rounded-md">لغو</button>
+                <button type="submit" class="px-4 py-2 bg-[var(--primary-color)] text-white rounded-md">ذخیره</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Sidebar toggle for mobile
+    const toggleSidebar = document.getElementById('toggle-sidebar');
+    const sidebar = document.getElementById('sidebar');
+    toggleSidebar.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('-translate-x-full');
+    });
+
+    // Close sidebar on outside click
+    document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !toggleSidebar.contains(e.target) && window.innerWidth < 768) {
+            sidebar.classList.add('hidden');
+            sidebar.classList.add('-translate-x-full');
+        }
+    });
+
+    // Dropdown for more options (details, edit, delete)
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('more-btn') || e.target.closest('.more-btn')) {
+            e.stopPropagation();
+            const btn = e.target.closest('.more-btn');
+            const dropdown = btn.nextElementSibling;
+            dropdown.classList.toggle('hidden');
+        } else {
+            document.querySelectorAll('.dropdown').forEach(d => d.classList.add('hidden'));
+        }
+    });
+
+    // Modal handling
+    const modal = document.getElementById('customer-modal');
+    const form = document.getElementById('customer-form');
+    const title = document.getElementById('modal-title');
+    const addBtn = document.getElementById('add-customer-btn');
+    const cancelBtn = document.getElementById('cancel-modal');
+    let editingRow = null;
+
+    addBtn.addEventListener('click', () => {
+        title.textContent = 'افزودن مشتری';
+        form.reset();
+        editingRow = null;
+        modal.classList.remove('hidden');
+    });
+
+    cancelBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+    });
+
+    // Edit button
+    document.body.addEventListener('click', (e) => {
+        if (e.target.classList.contains('edit-btn')) {
+            const row = e.target.closest('tr');
+            editingRow = row;
+            title.textContent = 'ویرایش مشتری';
+            document.getElementById('customer-name').value = row.querySelector('td:nth-child(1)').textContent;
+            document.getElementById('customer-phone').value = row.querySelector('td:nth-child(2)').textContent;
+            document.getElementById('customer-email').value = row.querySelector('td:nth-child(3)').textContent;
+            document.getElementById('customer-orders').value = row.querySelector('td:nth-child(4)').textContent;
+            document.getElementById('customer-amount').value = parseInt(row.querySelector('td:nth-child(5)').textContent.replace(/[^0-9]/g, ''));
+            modal.classList.remove('hidden');
+        } else if (e.target.classList.contains('delete-btn')) {
+            if (confirm('آیا مطمئن هستید که می‌خواهید این مشتری را حذف کنید؟')) {
+                e.target.closest('tr').remove();
+            }
+        }
+    });
+
+    // Form submit
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('customer-name').value;
+        const phone = document.getElementById('customer-phone').value;
+        const email = document.getElementById('customer-email').value;
+        const orders = document.getElementById('customer-orders').value;
+        const amount = document.getElementById('customer-amount').value;
+
+        if (editingRow) {
+            // Edit existing
+            editingRow.querySelector('td:nth-child(1)').textContent = name;
+            editingRow.querySelector('td:nth-child(2)').textContent = phone;
+            editingRow.querySelector('td:nth-child(3)').textContent = email;
+            editingRow.querySelector('td:nth-child(4)').textContent = orders;
+            editingRow.querySelector('td:nth-child(5)').textContent = `${amount.toLocaleString()} تومان`;
+        } else {
+            // Add new
+            const tableBody = document.querySelector('#customers-table tbody');
+            const newId = tableBody.rows.length + 1;
+            const newRow = document.createElement('tr');
+            newRow.dataset.id = newId;
+            newRow.innerHTML = `
+        <td class="px-4 py-4 whitespace-nowrap text-[var(--text-primary)] text-sm font-medium">${name}</td>
+        <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">${phone}</td>
+        <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">${email}</td>
+        <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">${orders}</td>
+        <td class="px-4 py-4 whitespace-nowrap text-[var(--text-secondary)] text-sm">${amount.toLocaleString()} تومان</td>
+        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-right relative">
+          <button class="more-btn text-[var(--primary-color)] hover:text-blue-700">جزئیات</button>
+          <div class="dropdown hidden absolute top-10 right-4 bg-white shadow-md rounded-md p-2 z-10">
+            <button class="edit-btn block w-full text-left px-4 py-2 hover:bg-gray-100">ویرایش</button>
+            <button class="delete-btn block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600">حذف</button>
+          </div>
+        </td>
+      `;
+            tableBody.appendChild(newRow);
+        }
+        modal.classList.add('hidden');
+    });
+
+    // Search functionality
+    document.getElementById('search-input').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const rows = document.querySelectorAll('#customers-table tbody tr');
+        rows.forEach(row => {
+            const name = row.querySelector('td:nth-child(1)').textContent.toLowerCase();
+            const phone = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+            const email = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+            row.style.display = (name.includes(query) || phone.includes(query) || email.includes(query)) ? '' : 'none';
+        });
+    });
+</script>
+</body>
+</html>

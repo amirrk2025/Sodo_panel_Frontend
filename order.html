@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="utf-8"/>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <title>Stitch Design</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-50: #eef7ff;
+            --primary-100: #d9eaff;
+            --primary-200: #badfff;
+            --primary-300: #8ecbff;
+            --primary-400: #5aaeff;
+            --primary-500: #218bff;
+            --primary-600: #137fec;
+            --primary-700: #0d6ac7;
+            --primary-800: #0a54a0;
+            --primary-900: #08437d;
+            --primary-950: #052a50;
+        }
+        body {
+            font-family: 'Vazirmatn', 'Manrope', 'Noto Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div class="relative flex size-full min-h-screen flex-col bg-gray-50 group/design-root overflow-x-hidden">
+    <div class="layout-container flex h-full grow flex-col">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-gray-200 bg-white px-4 md:px-10 py-3">
+            <div class="flex items-center gap-x-4 md:gap-x-8 w-full">
+                <button id="menu-toggle" class="md:hidden text-gray-800">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="flex items-center gap-4 text-gray-800">
+                    <div class="size-8 text-[var(--primary-600)]">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_6_543)">
+                                <path d="M42.1739 20.1739L27.8261 5.82609C29.1366 7.13663 28.3989 10.1876 26.2002 13.7654C24.8538 15.9564 22.9595 18.3449 20.6522 20.6522C18.3449 22.9595 15.9564 24.8538 13.7654 26.2002C10.1876 28.3989 7.13663 29.1366 5.82609 27.8261L20.1739 42.1739C21.4845 43.4845 24.5355 42.7467 28.1133 40.548C30.3042 39.2016 32.6927 37.3073 35 35C37.3073 32.6927 39.2016 30.3042 40.548 28.1133C42.7467 24.5355 43.4845 21.4845 42.1739 20.1739Z" fill="currentColor"></path>
+                                <path clip-rule="evenodd" d="M7.24189 26.4066C7.31369 26.4411 7.64204 26.5637 8.52504 26.3738C9.59462 26.1438 11.0343 25.5311 12.7183 24.4963C14.7583 23.2426 17.0256 21.4503 19.238 19.238C21.4503 17.0256 23.2426 14.7583 24.4963 12.7183C25.5311 11.0343 26.1438 9.59463 26.3738 8.52504C26.5637 7.64204 26.4411 7.31369 26.4066 7.24189C26.345 7.21246 26.143 7.14535 25.6664 7.1918C24.9745 7.25925 23.9954 7.5498 22.7699 8.14278C20.3369 9.32007 17.3369 11.4915 14.4142 14.4142C11.4915 17.3369 9.32007 20.3369 8.14278 22.7699C7.5498 23.9954 7.25925 24.9745 7.1918 25.6664C7.14534 26.143 7.21246 26.345 7.24189 26.4066ZM29.9001 10.7285C29.4519 12.0322 28.7617 13.4172 27.9042 14.8126C26.465 17.1544 24.4686 19.6641 22.0664 22.0664C19.6641 24.4686 17.1544 26.465 14.8126 27.9042C13.4172 28.7617 12.0322 29.4519 10.7285 29.9001L21.5754 40.7470C21.6001 40.7606 21.8995 40.931 22.8729 40.7217C23.9424 40.4916 25.3821 39.879 27.0661 38.8441C29.1062 37.5904 31.3734 35.7982 33.5858 33.5858C35.7982 31.3734 37.5904 29.1062 38.8441 27.0661C39.879 25.3821 40.4916 23.9425 40.7216 22.8729C40.931 21.8995 40.7606 21.6001 40.747 21.5754L29.9001 10.7285ZM29.2403 4.41187L43.5881 18.7597C44.9757 20.1473 44.9743 22.1235 44.6322 23.7139C44.2714 25.3919 43.4158 27.2666 42.252 29.1604C40.8128 31.5022 38.8165 34.012 36.4142 36.4142C34.012 38.8165 31.5022 40.8128 29.1604 42.252C27.2666 43.4158 25.3919 44.2714 23.7139 44.6322C22.1235 44.9743 20.1473 44.9757 18.7597 43.5881L4.41187 29.2403C3.29027 28.1187 3.08209 26.5973 3.21067 25.2783C3.34099 23.9415 3.8369 22.4852 4.54214 21.0277C5.96129 18.0948 8.43335 14.7382 11.5858 11.5858C14.7382 8.43335 18.0948 5.9613 21.0277 4.54214C22.4852 3.8369 23.9415 3.34099 25.2783 3.21067C26.5973 3.08209 28.1187 3.29028 29.2403 4.41187Z" fill="currentColor" fill-rule="evenodd"></path>
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_6_543"><rect fill="white" height="48" width="48"></rect></clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h2 class="text-gray-900 text-xl font-bold leading-tight tracking-[-0.015em]">سودو</h2>
+                </div>
+                <nav id="nav-menu" class="hidden md:flex items-center gap-9">
+                    <a class="text-gray-600 hover:text-gray-900 text-sm font-medium leading-normal" href="index.html">داشبورد</a>
+                    <a class="text-gray-600 hover:text-gray-900 text-sm font-medium leading-normal" href="products.html">محصولات</a>
+                    <a class="text-[var(--primary-600)] text-sm font-bold leading-normal" href="order.html">سفارشات</a>
+                    <a class="text-gray-600 hover:text-gray-900 text-sm font-medium leading-normal" href="listofcustomers.html">مشتریان</a>
+                    <a class="text-sm font-medium text-gray-600 hover:text-gray-900" href="support.html">پشتیبانی</a>
+                </nav>
+            </div>
+            <div class="flex flex-1 justify-end gap-4">
+                <button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-md h-10 w-10 bg-gray-100 text-gray-700 hover:bg-gray-200">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDFA9xs6mXYME_wW71gxubQmo4W3NbCRfCddphjQ0BZRLicvuaiu_KoLuy-xniV5ic7uwVIAGVRYgrh1OzZBHRgObxySoQDf3GrFR_jQJ_xXIPUYTX7VhFGCmyq5X9Iz4b7ReS0UpRJc8qXnKJK2gS3nZJ3Iw9cpQSpw4OmeLgwpgep9prFt3F4VAkZgxUvQSeEEPRr0vUUq_H-P8oUejvXTHleddqspDX38sw_FGuBuHmyybVtbkWcGZE1U4G__3M2sE7uUAmBY2_X");'></div>
+            </div>
+        </header>
+        <main class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-8">
+            <div class="layout-content-container flex flex-col max-w-7xl flex-1">
+                <div class="flex flex-wrap justify-between gap-4 p-4">
+                    <div class="flex flex-col gap-2">
+                        <h1 class="text-gray-900 text-3xl font-bold">سفارشات</h1>
+                        <p class="text-gray-500 text-base font-normal">تمام سفارشات خود را مدیریت و پیگیری کنید</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <label class="flex flex-col min-w-40 w-full">
+                        <div class="flex w-full flex-1 items-stretch rounded-md h-12">
+                            <div class="text-gray-400 flex bg-white items-center justify-center pr-4 rounded-r-md border border-gray-300 border-l-0">
+                                <span class="material-symbols-outlined">search</span>
+                            </div>
+                            <input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-md text-gray-900 focus:outline-0 focus:ring-2 focus:ring-[var(--primary-500)] border-gray-300 bg-white h-full placeholder:text-gray-400 px-4 rounded-r-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="جستجوی سفارش بر اساس نام مشتری یا کد سفارش" value=""/>
+                        </div>
+                    </label>
+                </div>
+                <div class="flex gap-2 p-3 flex-wrap pr-4 overflow-x-auto">
+                    <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-md bg-[var(--primary-100)] text-[var(--primary-700)] px-4 text-sm font-semibold">
+                        همه
+                    </button>
+                    <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-md bg-white hover:bg-gray-100 border border-gray-300 px-4 text-sm font-medium text-gray-700">
+                        جدید
+                    </button>
+                    <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-md bg-white hover:bg-gray-100 border border-gray-300 px-4 text-sm font-medium text-gray-700">
+                        در حال پردازش
+                    </button>
+                    <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-md bg-white hover:bg-gray-100 border border-gray-300 px-4 text-sm font-medium text-gray-700">
+                        ارسال شده
+                    </button>
+                    <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-md bg-white hover:bg-gray-100 border border-gray-300 px-4 text-sm font-medium text-gray-700">
+                        لغو شده
+                    </button>
+                </div>
+                <div class="px-4 py-3 @container">
+                    <div class="flex overflow-hidden rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-right">
+                            <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">کد سفارش</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">نام مشتری</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاریخ</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">وضعیت</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">مبلغ کل</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">عملیات</th>
+                            </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                            <tr data-id="12345">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12345</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">سوفیا کلارک</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۵/۰۵</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">جدید</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۵۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12346">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12346</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">لیام کارتر</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۵/۰۴</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">در حال پردازش</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۲۲۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12347">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12347</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">اولیویا بنت</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۵/۰۳</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">ارسال شده</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۳۰۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12348">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12348</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">نوآ فاستر</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۵/۰۲</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">لغو شده</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۸۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12349">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12349</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">آوا هارپر</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۵/۰۱</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">جدید</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۸۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12350">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12350</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">اتان رید</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۴/۳۱</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">در حال پردازش</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۲۵۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12351">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12351</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ایزابلا هیز</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۴/۳۰</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">ارسال شده</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۳۵۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12352">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12352</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">میسون کول</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۴/۲۹</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">لغو شده</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۰۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12353">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12353</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">میا ترنر</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۴/۲۸</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">جدید</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۲۰۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            <tr data-id="12354">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#12354</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">جکسون هیل</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۱۴۰۳/۰۴/۲۷</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">در حال پردازش</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">۲۸۰٬۰۰۰ تومان</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a class="detail-link text-[var(--primary-600)] hover:text-[var(--primary-800)] cursor-pointer">مشاهده جزئیات</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="flex justify-center py-5">
+            <div class="flex max-w-7xl flex-1 flex-col">
+                <footer class="flex flex-col gap-6 px-5 py-10 text-center @container">
+                    <p class="text-gray-500 text-sm font-normal">© 2024 سودو. تمامی حقوق محفوظ است.</p>
+                </footer>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<!-- Modal for Order Details -->
+<div id="order-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md max-h-[80vh] overflow-y-auto">
+        <h2 class="text-xl font-bold mb-4">جزئیات سفارش</h2>
+        <div id="modal-content" class="space-y-4">
+            <!-- Details will be populated here -->
+        </div>
+        <div class="flex justify-end mt-6">
+            <button id="close-modal" class="px-4 py-2 bg-gray-200 rounded-md">بستن</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Hamburger menu toggle for mobile
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('hidden');
+        navMenu.classList.toggle('flex');
+        navMenu.classList.toggle('flex-col');
+        navMenu.classList.toggle('absolute');
+        navMenu.classList.toggle('top-16');
+        navMenu.classList.toggle('left-0');
+        navMenu.classList.toggle('bg-white');
+        navMenu.classList.toggle('shadow-md');
+        navMenu.classList.toggle('p-4');
+        navMenu.classList.toggle('w-full');
+    });
+
+    // Modal handling
+    const modal = document.getElementById('order-modal');
+    const closeModal = document.getElementById('close-modal');
+    const modalContent = document.getElementById('modal-content');
+
+    // Sample data for orders (in real scenario, fetch from API or database)
+    const ordersData = {
+        12345: {
+            code: '#12345',
+            customer: 'سوفیا کلارک',
+            date: '۱۴۰۳/۰۵/۰۵',
+            status: 'جدید',
+            amount: '۱۵۰٬۰۰۰ تومان',
+            items: ['محصول A - ۱ عدد - ۱۰۰٬۰۰۰ تومان', 'محصول B - ۲ عدد - ۵۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان انقلاب، پلاک ۱۲۳'
+        },
+        12346: {
+            code: '#12346',
+            customer: 'لیام کارتر',
+            date: '۱۴۰۳/۰۵/۰۴',
+            status: 'در حال پردازش',
+            amount: '۲۲۰٬۰۰۰ تومان',
+            items: ['محصول C - ۳ عدد - ۲۲۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان ولیعصر، پلاک ۴۵۶'
+        },
+        // Add more sample data for other orders...
+        12347: {
+            code: '#12347',
+            customer: 'اولیویا بنت',
+            date: '۱۴۰۳/۰۵/۰۳',
+            status: 'ارسال شده',
+            amount: '۳۰۰٬۰۰۰ تومان',
+            items: ['محصول D - ۱ عدد - ۳۰۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان شریعتی، پلاک ۷۸۹'
+        },
+        12348: {
+            code: '#12348',
+            customer: 'نوآ فاستر',
+            date: '۱۴۰۳/۰۵/۰۲',
+            status: 'لغو شده',
+            amount: '۸۰٬۰۰۰ تومان',
+            items: ['محصول E - ۲ عدد - ۸۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان آزادی، پلاک ۱۰۱'
+        },
+        12349: {
+            code: '#12349',
+            customer: 'آوا هارپر',
+            date: '۱۴۰۳/۰۵/۰۱',
+            status: 'جدید',
+            amount: '۱۸۰٬۰۰۰ تومان',
+            items: ['محصول F - ۱ عدد - ۱۸۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان جمهوری، پلاک ۲۰۲'
+        },
+        12350: {
+            code: '#12350',
+            customer: 'اتان رید',
+            date: '۱۴۰۳/۰۴/۳۱',
+            status: 'در حال پردازش',
+            amount: '۲۵۰٬۰۰۰ تومان',
+            items: ['محصول G - ۵ عدد - ۲۵۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان مطهری، پلاک ۳۰۳'
+        },
+        12351: {
+            code: '#12351',
+            customer: 'ایزابلا هیز',
+            date: '۱۴۰۳/۰۴/۳۰',
+            status: 'ارسال شده',
+            amount: '۳۵۰٬۰۰۰ تومان',
+            items: ['محصول H - ۷ عدد - ۳۵۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان سهروردی، پلاک ۴۰۴'
+        },
+        12352: {
+            code: '#12352',
+            customer: 'میسون کول',
+            date: '۱۴۰۳/۰۴/۲۹',
+            status: 'لغو شده',
+            amount: '۱۰۰٬۰۰۰ تومان',
+            items: ['محصول I - ۱ عدد - ۱۰۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان بهشتی، پلاک ۵۰۵'
+        },
+        12353: {
+            code: '#12353',
+            customer: 'میا ترنر',
+            date: '۱۴۰۳/۰۴/۲۸',
+            status: 'جدید',
+            amount: '۲۰۰٬۰۰۰ تومان',
+            items: ['محصول J - ۲ عدد - ۲۰۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان عباس‌آباد، پلاک ۶۰۶'
+        },
+        12354: {
+            code: '#12354',
+            customer: 'جکسون هیل',
+            date: '۱۴۰۳/۰۴/۲۷',
+            status: 'در حال پردازش',
+            amount: '۲۸۰٬۰۰۰ تومان',
+            items: ['محصول K - ۴ عدد - ۲۸۰٬۰۰۰ تومان'],
+            address: 'تهران، خیابان میرزای شیرازی، پلاک ۷۰۷'
+        }
+    };
+
+    // Open modal on detail link click
+    document.querySelectorAll('.detail-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const orderId = e.target.closest('tr').getAttribute('data-id');
+            const order = ordersData[orderId];
+            if (order) {
+                modalContent.innerHTML = `
+                    <p><strong>کد سفارش:</strong> ${order.code}</p>
+                    <p><strong>نام مشتری:</strong> ${order.customer}</p>
+                    <p><strong>تاریخ:</strong> ${order.date}</p>
+                    <p><strong>وضعیت:</strong> ${order.status}</p>
+                    <p><strong>مبلغ کل:</strong> ${order.amount}</p>
+                    <p><strong>آدرس:</strong> ${order.address}</p>
+                    <p><strong>آیتم‌ها:</strong></p>
+                    <ul class="list-disc pr-4">
+                        ${order.items.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                `;
+                modal.classList.remove('hidden');
+            }
+        });
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', () => {
+        modal.classList.add('hidden');
+    });
+
+    // Close modal on outside click
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.add('hidden');
+        }
+    });
+</script>
+</body>
+</html>
